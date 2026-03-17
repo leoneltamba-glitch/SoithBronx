@@ -1,0 +1,54 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "N3L HUB x JISSENA",
+   LoadingTitle = "Menghubungkan ke South Bronx...",
+   LoadingSubtitle = "by Gemini AI",
+   ConfigurationSaving = { Enabled = false }
+})
+
+local Tab = Window:CreateTab("Auto Farm", 4483362458)
+
+Tab:CreateButton({
+   Name = "Teleport ke Lonceng Lamont",
+   Callback = function()
+       local ts = game:GetService("TweenService")
+       local char = game.Players.LocalPlayer.Character
+       if char and char:FindFirstChild("HumanoidRootPart") then
+           local target = CFrame.new(513.6, 3.5, -450.4)
+           local info = TweenInfo.new(4, Enum.EasingStyle.Linear)
+           ts:Create(char.HumanoidRootPart, info, {CFrame = target}):Play()
+       end
+   end,
+})
+
+Tab:CreateToggle({
+   Name = "Auto Berinteraksi (Lonceng)",
+   CurrentValue = false,
+   Callback = function(Value)
+       _G.AutoInt = Value
+       task.spawn(function()
+           while _G.AutoInt do
+                task.wait(0.3)
+                for _, v in pairs(game.Workspace:GetDescendants()) do
+                    if v:IsA("ProximityPrompt") and (v.ActionText:find("Berinteraksi") or v.ObjectText:find("Lonceng")) then
+                        fireproximityprompt(v)
+                    end
+                end
+           end
+       end)
+   end,
+})
+
+local Tab2 = Window:CreateTab("System", 4483362458)
+Tab2:CreateButton({
+   Name = "Fix Jarak Klik",
+   Callback = function()
+       for _, v in pairs(game.Workspace:GetDescendants()) do
+           if v:IsA("ProximityPrompt") then
+               v.MaxActivationDistance = 100
+               v.HoldDuration = 0
+           end
+       end
+   end,
+})
